@@ -8,13 +8,15 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![JSON](https://img.shields.io/badge/JSON-000000?style=flat&logo=json&logoColor=white)
 
-A premium dark bento-style portfolio and personal landing page built for Alexey Lyapin.
+A custom, high-contrast portfolio and personal landing page built for Alexey Lyapin.
 
 ## Overview
 
 [View the live portfolio](https://lyapinalexey.github.io/)
 
-This project is a clean, modern portfolio website designed to look premium and compact while staying fully static and easy to maintain. It is structured around a strong personal brand and content-driven rendering from a local JSON file.
+This project is a fully static portfolio website with a custom technical visual
+system and content-driven rendering from a local JSON file. It is designed for
+fast loading, direct editing, and deployment on GitHub Pages.
 
 The site is optimized for:
 
@@ -33,12 +35,13 @@ The site is optimized for:
 
 ## Features
 
-- premium dark bento layout
-- responsive design
+- custom high-contrast tech theme
+- responsive desktop and mobile layouts
+- accessible mobile navigation and keyboard focus states
 - dynamic content rendering from `data.json`
 - social and contact links
 - local icon assets
-- subtle luxury-style motion and hover effects
+- restrained reveal motion with reduced-motion support
 - no framework required
 - GitHub Pages compatible
 
@@ -81,8 +84,10 @@ The site is optimized for:
 - [Contributing](CONTRIBUTING.md) — how to report issues and propose changes.
 - [Code of Conduct](CODE_OF_CONDUCT.md) — expectations for project participants.
 - [Security Policy](SECURITY.md) — how to report a vulnerability privately.
-- [Privacy Policy](PRIVACY.md) — what the site and its third-party services may process.
-- [AGPL-3.0-or-later License](LICENSE) — terms for using and distributing the current project version. Release v1.0.0 was published under MIT.
+- [Privacy Policy](PRIVACY.md) — what the site and its third-party services
+  may process.
+- [AGPL-3.0-or-later License](LICENSE) — terms for using and distributing the
+  current project version. Release v1.0.0 was published under MIT.
 - [Changelog](CHANGELOG.md) — notable project updates by release.
 - [Data schema](DATA_SCHEMA.md) — fields used to render portfolio content.
 - [Asset attributions](ASSETS.md) — third-party fonts, icons, and media notes.
@@ -127,7 +132,8 @@ their expected formats. Check that the file remains valid JSON after editing.
 - This project is intentionally static and lightweight.
 - There is no build step required for deployment.
 - GitHub Pages is the recommended hosting option for this site.
-- The design can be further customized by editing `style.css` and `data.json` without changing the structure.
+- The design can be further customized by editing `style.css` and `data.json`
+  without changing the structure.
 - Third-party asset and font details are documented in [ASSETS.md](ASSETS.md).
 
 ## Author

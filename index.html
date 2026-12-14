@@ -5,113 +5,173 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Bento-style portfolio for Alexey Lyapin — backend developer, system designer, and open-source builder."
+      content="Alexey Lyapin — backend developer building reliable systems, developer tools, and open-source products."
     />
+    <meta name="theme-color" content="#07111b" />
     <title>Alexey Lyapin — Backend Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="bg-orb orb-1"></div>
-    <div class="bg-orb orb-2"></div>
-    <div class="bg-orb orb-3"></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <div class="page-shell">
-      <main class="bento-grid" id="bentoGrid">
-        <section class="card card-profile spotlight" id="about">
-          <div class="card-glow"></div>
-          <div class="profile-header">
-            <div class="avatar-wrap">
-              <img
-                src="https://avatars.githubusercontent.com/u/289455836?v=4"
-                alt="Alexey Lyapin avatar"
-              />
-              <span class="status-dot"></span>
-            </div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Alexey Lyapin, back to top">
+        <img
+          class="brand-avatar"
+          src="https://avatars.githubusercontent.com/u/289455836?v=4"
+          alt="Alexey Lyapin"
+        />
+        <span class="brand-name" id="brandName">Alexey Lyapin</span>
+      </a>
 
-            <div class="profile-copy">
-              <p class="avatar-role">Backend Developer</p>
-              <h1 id="name">Alexey Lyapin</h1>
-              <p class="subtitle-line">Founder of Weatherender & Overclock Foundation • Open-source maintainer</p>
-            </div>
-          </div>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Open navigation"
+      >
+        <span></span>
+        <span></span>
+      </button>
 
-          <p class="bio" id="bio">
-            I build production-grade backend systems, automate architecture decisions, and turn complex ideas into resilient products.
+      <nav class="primary-nav" id="primary-nav" data-open="false" aria-label="Primary">
+        <a href="#about">Profile</a>
+        <a href="#skills">Stack</a>
+        <a href="#projects">Projects</a>
+        <a href="#principles">Principles</a>
+        <a href="#connect">Connect</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Backend developer / system builder</p>
+          <h1>
+            <span id="firstName">Alexey</span>
+            <span class="hero-name-accent" id="lastName">Lyapin</span>
+          </h1>
+          <p class="hero-summary" id="bio">
+            I build production-grade backend systems, automate architecture decisions,
+            and turn complex ideas into resilient products.
           </p>
-
-          <div class="profile-actions">
-            <a class="primary-btn" href="#projects">View projects</a>
-            <a class="ghost-btn" href="#connect">Contact</a>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore projects</a>
+            <a class="button button-secondary" href="#connect">Start a conversation</a>
           </div>
-        </section>
+        </div>
 
-        <aside class="card card-availability spotlight">
-          <div class="status-stack">
-            <div class="status-row">
-              <span class="signal"></span>
-              <strong id="availability">Open for interesting projects</strong>
+        <aside class="hero-status reveal" aria-label="Current availability">
+          <div class="status-head">
+            <span class="status-indicator" aria-hidden="true"></span>
+            <span id="availability">Open to interesting projects</span>
+          </div>
+          <dl class="hero-facts">
+            <div>
+              <dt>Role</dt>
+              <dd id="role">Backend Developer</dd>
             </div>
-            <div class="status-block" id="statusMetrics"></div>
-            <div class="status-block status-block--soft" id="statusResearch"></div>
-          </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Architecture / reliability</dd>
+            </div>
+            <div>
+              <dt>Mode</dt>
+              <dd>Open source / production</dd>
+            </div>
+          </dl>
+          <div class="status-impact" id="statusImpact"></div>
         </aside>
+      </section>
 
-        <section class="card card-skills spotlight" id="skills">
-          <div class="section-header">
-            <span class="mini-label">Stack</span>
-            <h3>Core capabilities</h3>
+      <section class="content-section section-about" id="about">
+        <div class="section-heading reveal">
+          <span class="section-index">01</span>
+          <div>
+            <p class="eyebrow">Profile</p>
+            <h2>Building the layer beneath the product.</h2>
           </div>
-          <div class="skill-groups" id="skillsList"></div>
-        </section>
+        </div>
+        <div class="section-copy reveal">
+          <p id="aboutCopy">
+            Backend engineering is where product ambition becomes dependable
+            infrastructure. My work connects clean architecture, database design,
+            observability, and automation into systems that remain understandable
+            as they scale.
+          </p>
+          <div class="research-list" id="statusResearch"></div>
+        </div>
+      </section>
 
-        <section class="card card-impact spotlight" id="impact">
-          <div class="section-header">
-            <span class="mini-label">Builder</span>
-            <h3>Builder</h3>
+      <section class="content-section section-skills" id="skills">
+        <div class="section-heading reveal">
+          <span class="section-index">02</span>
+          <div>
+            <p class="eyebrow">Technical stack</p>
+            <h2>Tools selected for control, clarity, and throughput.</h2>
           </div>
-          <div class="impact-list" id="impactList"></div>
-        </section>
+        </div>
+        <div class="skills-grid reveal" id="skillsList"></div>
+      </section>
 
-        <section class="card card-projects spotlight" id="projects">
-          <div class="section-header">
-            <span class="mini-label">Selected work</span>
-            <h3>Featured projects</h3>
+      <section class="content-section section-projects" id="projects">
+        <div class="section-heading reveal">
+          <span class="section-index">03</span>
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2>Systems that can be operated, tested, and extended.</h2>
           </div>
-          <div class="project-list" id="projectsList"></div>
-        </section>
+        </div>
+        <div class="project-list" id="projectsList"></div>
+      </section>
 
-        <aside class="card card-interests spotlight">
-          <div class="section-header">
-            <span class="mini-label">On the radar</span>
-            <h3>Interests</h3>
+      <section class="content-section section-principles" id="principles">
+        <div class="section-heading reveal">
+          <span class="section-index">04</span>
+          <div>
+            <p class="eyebrow">Builder principles</p>
+            <h2>Architecture is a daily engineering habit.</h2>
           </div>
-          <div class="chip-list" id="interestsList"></div>
-        </aside>
+        </div>
+        <div class="principles-grid reveal" id="impactList"></div>
+      </section>
 
-        <section class="card card-links spotlight" id="connect">
-          <div class="section-header">
-            <span class="mini-label">Connect</span>
-            <h3>Links</h3>
+      <section class="content-section section-interests" id="interests">
+        <div class="section-heading reveal">
+          <span class="section-index">05</span>
+          <div>
+            <p class="eyebrow">On the radar</p>
+            <h2>Current lines of inquiry.</h2>
           </div>
-          <div class="link-list" id="linksList"></div>
-        </section>
-      </main>
+        </div>
+        <div class="interests-list reveal" id="interestsList"></div>
+      </section>
+    </main>
 
-      <footer class="footer">
-        <p>
-          Built by Alexey Lyapin •
-          <a href="https://github.com/LyapinAlexey" target="_blank" rel="noreferrer">GitHub</a>
-        </p>
-      </footer>
-    </div>
+    <footer class="site-footer" id="connect">
+      <div class="footer-copy reveal">
+        <p class="eyebrow">Connect</p>
+        <h2>Have a hard system problem?</h2>
+        <p>Send the constraints. I will bring architecture, code, and a clear plan.</p>
+      </div>
+      <div class="link-list reveal" id="linksList"></div>
+      <p class="footer-meta">
+        Built by Alexey Lyapin ·
+        <a href="https://github.com/LyapinAlexey" target="_blank" rel="noreferrer">GitHub</a>
+      </p>
+    </footer>
+
+    <p class="data-error" id="dataError" role="status" hidden>
+      Portfolio data could not be loaded. Refresh the page to try again.
+    </p>
 
     <script src="script.js"></script>
   </body>
 </html>
-

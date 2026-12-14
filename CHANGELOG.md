@@ -2,6 +2,24 @@
 
 Notable changes to this project are recorded here.
 
+## 14.12.2026 - Frontend refactor
+
+- Rebuilt the portfolio and Weatherender project page with a custom
+  high-contrast technical theme.
+- Added responsive navigation, accessible focus states, and reduced-motion
+  support.
+- Hardened JSON-driven rendering and documented the updated data fields and
+  font assets.
+- Replaced the text-only header mark with the profile avatar.
+- Replaced nested principle-card numbers with compact diamond markers.
+- Made the header avatar a compact circular 42px marker.
+- Replaced the Weatherender text marker with the profile avatar and removed
+  the oversized footer back button.
+- Restored principle-card numbering and aligned it with the text across desktop
+  and mobile layouts.
+- Removed the forced height from principle cards so they no longer leave
+  excessive empty space.
+
 ## 04.10.2026 - Initial documentation and changelog added
 
 - Documentation for the portfolio data fields and third-party assets.

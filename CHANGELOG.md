@@ -15,6 +15,7 @@ Notable changes to this project are recorded here.
 - Made the header avatar a compact circular 42px marker.
 - Replaced the Weatherender text marker with the profile avatar and removed
   the oversized footer back button.
+- Removed the decorative Weather systems card from the Weatherender hero.
 - Restored principle-card numbering and aligned it with the text across desktop
   and mobile layouts.
 - Removed the forced height from principle cards so they no longer leave

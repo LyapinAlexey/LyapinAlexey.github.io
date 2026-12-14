@@ -46,7 +46,7 @@
   "projects": [
     {
       "title": "Weatherender",
-      "description": "Production-grade weather platform: Flask web UI, CLI tool and an async FastAPI v2 API sharing one service layer. Includes a custom Snow Surface Condition Index algorithm for ski condition detection, Redis caching, PostgreSQL persistence, 142+ automated tests, and k6 load/stress testing. Published as a PyPI package and a Docker image on GHCR, deployed on Render + Supabase + Upstash.",
+      "description": "Production-grade weather platform: Flask web UI and CLI share a synchronous service pipeline, while the async FastAPI v2 API uses a dedicated asynchronous pipeline. Includes a custom Snow Surface Condition Index algorithm for ski condition detection, Redis caching, PostgreSQL persistence, 142+ automated tests, and k6 load/stress testing. Published as a PyPI package and a Docker image on GHCR, deployed on Render + Supabase + Upstash.",
       "tags": ["Python", "Flask", "FastAPI", "PostgreSQL", "Redis", "Docker", "CI/CD", "k6"],
       "links": [
         { "label": "Project Page", "url": "/weatherender/" },

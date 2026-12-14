@@ -20,6 +20,8 @@ Notable changes to this project are recorded here.
   and mobile layouts.
 - Removed the forced height from principle cards so they no longer leave
   excessive empty space.
+- Linked both Weatherender GET endpoints to their live JSON responses and
+  softened the portfolio contact heading.
 
 ## 04.10.2026 - Initial documentation and changelog added
 

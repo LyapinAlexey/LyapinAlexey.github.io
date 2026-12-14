@@ -140,12 +140,28 @@
         </div>
         <div class="weatherender-api-grid">
           <article>
-            <code>GET /api/v2/weather?city=Berlin</code>
+            <a
+              class="weatherender-endpoint"
+              href="https://weather-7icc.onrender.com/api/v2/weather?city=Berlin"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open the async weather API JSON response in a new tab"
+            >
+              <code>GET /api/v2/weather?city=Berlin</code>
+            </a>
             <h3>Async weather API</h3>
             <p>Validated Pydantic v2 request with current conditions, a forecast, and derived snow state.</p>
           </article>
           <article>
-            <code>GET /api/weather?city=Berlin</code>
+            <a
+              class="weatherender-endpoint"
+              href="https://weather-7icc.onrender.com/api/weather?city=Berlin"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open the sync weather API JSON response in a new tab"
+            >
+              <code>GET /api/weather?city=Berlin</code>
+            </a>
             <h3>Sync weather API</h3>
             <p>Legacy Flask API backed by the shared synchronous service pipeline.</p>
           </article>

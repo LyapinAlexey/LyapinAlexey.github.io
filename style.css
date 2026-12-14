@@ -742,6 +742,16 @@ button {
   word-break: break-word;
 }
 
+.weatherender-endpoint {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 5px;
+}
+
+.weatherender-endpoint:hover code {
+  color: var(--text);
+}
+
 .weatherender-footer {
   width: min(var(--page-width), calc(100% - 32px));
   margin: 0 auto 32px;

@@ -12,7 +12,7 @@ Notable changes to this project are recorded here.
 - The current project version uses AGPL-3.0-or-later; release v1.0.0 remains
   under MIT.
 
-## 13.09.2026 - v1.0.0 
+## 13.09.2026 - v1.0.0
 
 - Initial public portfolio release.
 - MIT License.

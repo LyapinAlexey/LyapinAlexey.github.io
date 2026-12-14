@@ -101,6 +101,12 @@ Then open:
 http://localhost:8000
 ```
 
+The Weatherender project endpoint is available at:
+
+```text
+http://localhost:8000/weatherender/
+```
+
 ## GitHub Pages deployment
 
 This repository is configured to publish the `main` branch from the repository
@@ -128,4 +134,4 @@ their expected formats. Check that the file remains valid JSON after editing.
 
 Alexey Lyapin
 
-GitHub: https://github.com/LyapinAlexey
+GitHub: url```https://github.com/LyapinAlexey```

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Weatherender is a production-grade weather platform with a Flask UI, CLI, and async FastAPI API."
+    />
+    <title>Weatherender — Project Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body class="weatherender-page">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <main class="weatherender-shell">
+      <header class="weatherender-hero spotlight">
+        <p class="weatherender-eyebrow">Production-grade weather platform</p>
+        <h1>Weatherender</h1>
+        <p class="weatherender-hero-copy">
+          A full-stack weather application built around a shared service layer.
+          It combines a Flask web interface, an installable CLI, and a high-performance
+          asynchronous FastAPI API.
+        </p>
+        <div class="weatherender-actions">
+          <a class="weatherender-primary" href="https://weather-7icc.onrender.com" target="_blank" rel="noreferrer">
+            Open live demo
+          </a>
+          <a href="https://github.com/Weatherender-foundation/Weatherender" target="_blank" rel="noreferrer">
+            View source
+          </a>
+          <a href="https://github.com/Weatherender-foundation/Weatherender/blob/main/docs/API.md" target="_blank" rel="noreferrer">
+            Read API docs
+          </a>
+        </div>
+      </header>
+
+      <section class="weatherender-section spotlight" aria-labelledby="overview-title">
+        <p class="weatherender-section-label">Overview</p>
+        <h2 id="overview-title">One platform, three ways to use it</h2>
+        <p>
+          Weatherender provides current conditions and a three-day forecast through
+          a consistent backend. The web UI and CLI share the synchronous service
+          pipeline, while the v2 API uses an asynchronous FastAPI stack.
+        </p>
+        <div class="weatherender-grid">
+          <article class="weatherender-feature">
+            <h3>Flask web interface</h3>
+            <p>A server-rendered weather experience with validated requests and a synchronous API.</p>
+          </article>
+          <article class="weatherender-feature">
+            <h3>Installable CLI</h3>
+            <p>A Python package command for retrieving forecasts directly from the terminal.</p>
+          </article>
+          <article class="weatherender-feature">
+            <h3>Async FastAPI v2</h3>
+            <p>A high-performance JSON API with Pydantic validation, caching, and rate limiting.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="weatherender-section spotlight" aria-labelledby="engineering-title">
+        <p class="weatherender-section-label">Engineering</p>
+        <h2 id="engineering-title">Built for reliability and scale</h2>
+        <p>
+          The project applies production-oriented engineering practices across data,
+          infrastructure, testing, and observability. Redis caching falls back gracefully,
+          PostgreSQL persistence is managed with SQLAlchemy and Alembic, and the application
+          is packaged for Docker and cloud deployment.
+        </p>
+        <div class="weatherender-grid">
+          <article class="weatherender-feature">
+            <h3>Snow Surface Condition Index</h3>
+            <p>A custom algorithm evaluates temperature cycles, wind, snow density, and precipitation.</p>
+          </article>
+          <article class="weatherender-feature">
+            <h3>Resilience and caching</h3>
+            <p>Retries, Redis TTL caching, graceful fallback, and granular request rate limits.</p>
+          </article>
+          <article class="weatherender-feature">
+            <h3>Automated quality checks</h3>
+            <p>Pytest coverage, integration tests, k6 load tests, and GitHub Actions CI/CD.</p>
+          </article>
+        </div>
+        <div class="weatherender-stack" aria-label="Technology stack">
+          <span>Python 3.13</span>
+          <span>Flask</span>
+          <span>FastAPI</span>
+          <span>PostgreSQL</span>
+          <span>Redis</span>
+          <span>SQLAlchemy</span>
+          <span>Docker</span>
+          <span>Pytest</span>
+          <span>k6</span>
+        </div>
+      </section>
+
+      <section class="weatherender-section spotlight" aria-labelledby="api-title">
+        <p class="weatherender-section-label">API</p>
+        <h2 id="api-title">Public endpoints</h2>
+        <p>
+          Weatherender exposes both a synchronous Flask API and an asynchronous
+          FastAPI v2 API, with interactive documentation available in the live application.
+        </p>
+        <div class="weatherender-api-grid">
+          <article class="weatherender-api">
+            <code>GET /api/v2/weather?city=Berlin</code>
+            <h3>Async weather API</h3>
+            <p>Validated Pydantic v2 request with current conditions, a forecast, and derived snow state.</p>
+          </article>
+          <article class="weatherender-api">
+            <code>GET /api/weather?city=Berlin</code>
+            <h3>Sync weather API</h3>
+            <p>Legacy Flask API backed by the shared synchronous service pipeline.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="weatherender-footer spotlight">
+        <div class="weatherender-license">
+          <p>
+            &copy; 2026 Weatherender Foundation · Created and maintained by Alexey Lyapin.
+          </p>
+          <p>
+            Licensed under the
+            <a href="https://github.com/Weatherender-foundation/Weatherender/blob/main/LICENSE" target="_blank" rel="noreferrer">
+              GNU AGPL v3.0
+            </a>.
+            Project name and branding are covered by
+            <a href="https://github.com/Weatherender-foundation/Weatherender/blob/main/TRADEMARKS.md" target="_blank" rel="noreferrer">
+              separate terms
+            </a>.
+          </p>
+        </div>
+        <a class="weatherender-back" href="../">Back to portfolio</a>
+      </footer>
+    </main>
+    <script src="weatherender.js"></script>
+  </body>
+</html>

@@ -4,49 +4,44 @@
     "role": "Backend Developer",
     "avatar": "https://avatars.githubusercontent.com/u/289455836?v=4",
     "avatarFallback": "./images/avatar.jpg",
-    "bio": "Backend developer building production-grade systems since I was 13, with a strong focus on architecture, performance, and reliability. Preparing for a Computer Science degree and passionate about backend engineering, system design, and open source. I enjoy solving complex problems and turning ideas into resilient products.",
+    "bio": "I'm Alexey. I build backend systems in Python and Go — Weatherender (weather platform for skiers) and Overclock (algorithm benchmarking). I care about tests, CI/CD, and code that survives production. Currently learning Go + Gin and preparing for a CS degree abroad. Also an alpine skier.",
     "availability": "Open to interesting projects",
     "impact": [
-      "Founder of Weatherender Foundation",
+      "Founder, Weatherender Foundation",
       "Open-source maintainer",
-      "Production-grade systems builder",
-      "System architecture"
+      "Code indexed by XERJ (19k+ star AI search engine)"
     ],
     "builder": [
-      "Clean Architecture",
-      "Test-Driven Development",
-      "Performance-First Mindset",
-      "Automation & Observability"
+      "Test-first, deploy often",
+      "Keep handlers small and errors explicit",
+      "Cache with fallbacks, never assume Redis is up",
+      "CI must pass before merge"
     ],
     "research": [
-      "Distributed Systems",
-      "Database Engineering",
-      "Cloud Architecture",
-      "Query Optimization"
+      "Go + Gin API v3 migration",
+      "pgx raw SQL instead of ORM",
+      "Redis caching strategy",
+      "Learning C++ and AWS"
     ]
   },
   "interests": [
     "Backend Architecture",
-    "Database Engineering",
     "Distributed Systems",
-    "Cloud Architecture",
-    "CI/CD Pipelines",
-    "System Design",
-    "Open Source",
-    "Algorithms & Data Structures",
-    "Competitive Programming"
+    "Database Internals",
+    "CI/CD & Observability",
+    "Open Source"
   ],
   "skills": {
-    "Languages": ["Python", "SQL", "C", "Bash", "C++"],
+    "Languages": ["Python", "Go", "SQL", "C", "Bash", "C++ (a little)"],
     "Backend & APIs": ["Flask", "FastAPI", "SQLAlchemy", "Alembic", "Pydantic v2", "Marshmallow"],
     "Infra & Quality": ["Docker", "PostgreSQL", "Redis", "GitHub Actions", "Pytest", "k6", "Ruff", "Mypy", "Prometheus"],
     "Tools": ["Git", "GitHub", "VS Code"],
-    "Currently Learning": ["C++", "AWS", "Golang"]
+    "Currently Learning": ["Go + Gin", "pgx", "AWS"]
   },
   "projects": [
     {
       "title": "Weatherender",
-      "description": "Production-grade weather platform: Flask web UI and CLI share a synchronous service pipeline, while the async FastAPI v2 API uses a dedicated asynchronous pipeline. Includes a custom Snow Surface Condition Index algorithm for ski condition detection, Redis caching, PostgreSQL persistence, 142+ automated tests, and k6 load/stress testing. Published as a PyPI package and a Docker image on GHCR, deployed on Render + Supabase + Upstash.",
+      "description": "Weather platform for skiers. Flask UI + CLI share a sync service pipeline; async FastAPI v2 uses a separate async pipeline. Custom SSCI algorithm detects snow conditions. Redis cache, PostgreSQL, 176 tests (97% coverage), k6 load tests. Published on PyPI and GHCR, deployed on Render + Supabase + Upstash.",
       "tags": ["Python", "Flask", "FastAPI", "PostgreSQL", "Redis", "Docker", "CI/CD", "k6"],
       "links": [
         { "label": "Project Page", "url": "/weatherender/" },

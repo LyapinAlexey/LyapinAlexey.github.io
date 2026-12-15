@@ -2,6 +2,11 @@
 
 Notable changes to this project are recorded here.
 
+## 15.12.2026 - Portfolio copy
+
+- Updated section headings and contact copy, clarified current learning topics,
+  corrected the Go icon mapping, and removed the empty trailing skills-grid cell.
+
 ## 14.12.2026 - Frontend refactor
 
 - Rebuilt the portfolio and Weatherender project page with a custom

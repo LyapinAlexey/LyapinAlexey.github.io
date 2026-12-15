@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     github: 'images/icons/github.svg',
     'vs code': 'images/icons/vscode.png',
     aws: 'images/icons/aws.png',
-    golang: 'images/icons/golang.png',
+    go: 'images/icons/golang.png',
     discord: 'images/icons/discord.svg',
     telegram: 'images/icons/telegram.svg',
     x: 'images/icons/x.svg',

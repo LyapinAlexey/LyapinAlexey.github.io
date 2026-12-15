@@ -4,7 +4,7 @@
     "role": "Backend Developer",
     "avatar": "https://avatars.githubusercontent.com/u/289455836?v=4",
     "avatarFallback": "./images/avatar.jpg",
-    "bio": "I'm Alexey. I build backend systems in Python and Go — Weatherender (weather platform for skiers) and Overclock (algorithm benchmarking). I care about tests, CI/CD, and code that survives production. Currently learning Go + Gin and preparing for a CS degree abroad. Also an alpine skier.",
+    "bio": "I'm Alexey. I build backend systems in Python and Go — Weatherender (weather platform for skiers) and Overclock (algorithm benchmarking). I care about tests, CI/CD, and code that survives production. Currently learning Gin, pgx, and AWS and preparing for a CS degree abroad. Also an alpine skier.",
     "availability": "Open to interesting projects",
     "impact": [
       "Founder, Weatherender Foundation",
@@ -32,11 +32,11 @@
     "Open Source"
   ],
   "skills": {
-    "Languages": ["Python", "Go", "SQL", "C", "Bash", "C++ (a little)"],
+    "Languages": ["Python", "Go", "SQL", "C", "Bash", "C++"],
     "Backend & APIs": ["Flask", "FastAPI", "SQLAlchemy", "Alembic", "Pydantic v2", "Marshmallow"],
     "Infra & Quality": ["Docker", "PostgreSQL", "Redis", "GitHub Actions", "Pytest", "k6", "Ruff", "Mypy", "Prometheus"],
     "Tools": ["Git", "GitHub", "VS Code"],
-    "Currently Learning": ["Go + Gin", "pgx", "AWS"]
+    "Currently Learning": ["Gin", "pgx", "AWS"]
   },
   "projects": [
     {

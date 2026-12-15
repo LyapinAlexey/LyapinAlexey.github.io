@@ -2,6 +2,10 @@
 
 Notable changes to this project are recorded here.
 
+## 15.12.2026 - Weatherender copy
+
+- Updated the project page's hero, overview, and engineering copy.
+
 ## 15.12.2026 - Portfolio copy
 
 - Updated section headings and contact copy, clarified current learning topics,

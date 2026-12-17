@@ -135,6 +135,7 @@ their expected formats. Check that the file remains valid JSON after editing.
 - The design can be further customized by editing `style.css` and `data.json`
   without changing the structure.
 - Third-party asset and font details are documented in [ASSETS.md](ASSETS.md).
+- For icons may use [SimpleIcons](https://simpleicons.org/)
 
 ## Author
 

@@ -36,6 +36,26 @@ task crosses phases, but do not invoke a skill that does not apply.
 Spec-Kit skills are optional. Use them only when the user explicitly asks for
 that workflow. They are never a mandatory gate for normal work.
 
+## Graphify-First Code Exploration
+
+**Mandatory:** Before reading repository files to investigate or change code,
+inspect the knowledge graph in `graphify-out/`. This rule overrides direct
+file-reading shortcuts.
+
+1. Read `graphify-out/GRAPH_REPORT.md` for architecture context and query the
+   graph for the specific question using `graphify query`, `graphify path`, or
+   `graphify explain`. Inspect `graphify-out/graph.json` when a direct
+   structural lookup is needed.
+2. Read repository files only when the graph does not answer the question, the
+   result is unclear, or exact file contents are required for the change. Read
+   only the specific files needed and do not scan files speculatively.
+3. If `graphify-out/` is missing or stale, run `graphify update .` before
+   falling back to direct file reads. Setup and artifact details are in
+   `README.md`.
+
+Always use the graph first, then read files only to resolve gaps, verify
+details, or make the requested change.
+
 ## Core Operating Rules
 
 - Surface assumptions before implementing non-trivial work. If requirements,
@@ -49,9 +69,11 @@ that workflow. They are never a mandatory gate for normal work.
   abstractions and unnecessary dependencies.
 - Keep changes surgical. Touch only the requested files and directly related
   documentation or tests.
-- Inspect relevant code, tests, configuration, and documentation before
-  editing. Follow existing architecture and conventions; do not assume a
-  structure that is not present.
+- Inspect the repository knowledge graph first as required by
+  "Graphify-First Code Exploration", then read only the relevant code, tests,
+  configuration, and documentation needed to fill gaps before editing. Follow
+  existing architecture and conventions; do not assume a structure that is not
+  present.
 - Preserve existing behavior unless the requested change explicitly changes it.
 - Verify every change with focused tests and the relevant quality checks.
 - Do not claim a check passed unless it was actually run.
@@ -59,7 +81,9 @@ that workflow. They are never a mandatory gate for normal work.
 ## Implementation Workflow
 
 1. Understand the requested behavior and identify affected modules.
-2. Read the relevant implementation, tests, and documentation.
+2. Query `graphify-out/` and the knowledge graph first. Read the relevant
+   implementation, tests, and documentation only when the graph is insufficient
+   or unclear.
 3. State assumptions only when they materially affect the solution.
 4. Add or update a failing test before changing behavior when the change is
    testable.
@@ -121,6 +145,52 @@ Read-only inspection, focused questions, and test design are always allowed.
 - Keep database queries parameterized and use existing ORM patterns.
 - Reuse canonical helpers before adding a new abstraction.
 - Do not place feature-specific logic in shared modules.
+
+## Go and Architecture
+
+**Mandatory:** Every Go file, package, type, and function must meet the highest
+Go standards. If a change cannot meet these rules, stop and explain why before
+writing code.
+
+Reference: [Uber Go Style Guide](https://github.com/uber-go/guide/blob/master/style.md)
+and [Effective Go](https://go.dev/doc/effective_go).
+
+- **Layout:** executables in `cmd/<name>/main.go` with a thin `main` that calls
+  `run(ctx) error`; all other code in `internal/`. One package per directory,
+  short lowercase names. No `util`, `common`, `helpers`, or `misc` packages.
+  Absolute module imports only; no import cycles.
+- **Interfaces:** define at the consumer, one to three methods, named after
+  behavior (`Store`, `Fetcher`, `Clock`). Accept interfaces, return concrete
+  structs. Do not define an interface until a second implementation or test fake
+  exists. Do not export identifiers used only inside the package.
+- **Types:** structs for config and options; pass by pointer only when mutating
+  or large. Make zero values useful. Use typed constants and custom types for
+  domain identifiers, states, units, and modes instead of bare strings.
+- **Errors:** return errors, do not panic. Wrap with
+  `fmt.Errorf("...: %w", err)` and preserve the chain for `errors.Is` and
+  `errors.As`. Use sentinel or typed errors for conditions callers branch on;
+  never compare error strings. Handle every error; no `_ =` without a comment.
+  Do not log and return the same error. Use `errors.Join` for multiple failures.
+- **Concurrency:** every goroutine has an owner and a stop condition. Pass
+  `context.Context` as the first parameter of any I/O or blocking function;
+  never store it in a struct. Respect cancellation and deadlines. Guard shared
+  state with a mutex or confine it to one goroutine. Run tests with `-race`.
+- **Resources:** `defer Close()` right after the error check; check `Close`
+  errors when they can fail. Set timeouts on HTTP clients and servers; never use
+  `http.DefaultClient` or `http.DefaultTransport` in production. Implement
+  graceful shutdown: catch signals, cancel the root context, wait with a
+  bounded timeout.
+- **Quality:** `gofmt`/`goimports` clean. Short functions, early returns, no
+  deep nesting. No `init()` logic and no package-level mutable state. Avoid
+  `interface{}`/`any` where a concrete type or generic works. Prefer the
+  standard library. Doc comments on every exported identifier, starting with
+  its name. Use `log/slog` with key-value fields, not `fmt.Println`. Never
+  hardcode secrets; load config from environment or flags and validate at
+  startup. Validate all external input at system boundaries.
+- **Tests:** table-driven with `t.Run`, named after behavior. Use `t.Helper()`,
+  `t.Cleanup()`, and `t.Parallel()` where safe. Test observable behavior through
+  exported APIs. Use `httptest`; no real network calls in unit tests. Run
+  `go test -race ./...` before considering a Go change complete.
 
 ## Frontend and Visual Work
 
@@ -231,6 +301,14 @@ For the full Docker-based test setup, use the repository's documented command:
 docker compose run --rm --user "$(id -u):$(id -g)" \
   -v "$PWD":/app cli pytest tests/ --cov=. --cov-report=xml \
   --asyncio-mode=auto
+```
+
+For Go changes:
+
+```bash
+gofmt -l .
+go vet ./...
+go test -race ./...
 ```
 
 For Markdown changes:
